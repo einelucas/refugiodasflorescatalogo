@@ -262,7 +262,7 @@
 .public-site .catalog-section { background: linear-gradient(180deg, var(--paper) 0%, var(--paper) 88%, var(--paper-blush) 100%); }
 .public-site .instagram-highlights { background-color: var(--paper-blush); }
 .public-site .editorial-delivery-section { background: linear-gradient(180deg, var(--paper-blush) 0%, var(--surface-soft) 16%, var(--surface-soft) 82%, var(--paper) 100%); }
-.public-site section.editorial-faq { background: linear-gradient(180deg, var(--paper) 0%, var(--paper) 72%, var(--surface-rose) 100%); }
+.public-site section.editorial-faq { background: var(--paper); }
 .public-site .editorial-button,
 .public-site .editorial-secondary,
 .public-site .pill,
@@ -384,8 +384,6 @@
 }
 
 html:has(.public-site) { scroll-behavior: smooth; }
-.public-site .editorial-faq { position: relative; padding-bottom: clamp(145px, 17vw, 200px); }
-.public-site .editorial-faq::after { content: ""; position: absolute; inset: auto 0 0; height: 90px; background: linear-gradient(180deg, transparent, var(--purple-deep)); pointer-events: none; }
 @media (prefers-reduced-motion: reduce) {
   html:has(.public-site) { scroll-behavior: auto; }
   .public-site .editorial-faq-answer { transition: none; }
