@@ -214,3 +214,43 @@
   .public-site .instagram-post:hover img { transform: scale(1.045); }
   .public-site .instagram-profile:hover { background: #fffaf7; }
 }
+
+/* A textured chenille route illustrating nationwide delivery. */
+.public-site .delivery-feature { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(26px, 6vw, 82px); align-items: center; }
+.public-site .delivery-route {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 340 / 290;
+  background: repeating-linear-gradient(0deg, transparent 0 37px, #d8c7ce52 38px, transparent 39px), #faf6f0;
+  border: 1px solid #ded1d4;
+  border-radius: 24px;
+  overflow: hidden;
+}
+.public-site .delivery-thread { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.public-site .delivery-origin, .public-site .delivery-destination {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--purple-deep);
+  background: #faf6f0eb;
+  padding: 5px 7px;
+  border-radius: 8px;
+  font-size: clamp(.68rem, 1.5vw, .92rem);
+}
+.public-site .delivery-origin { top: 16%; left: 5%; }
+.public-site .delivery-destination { bottom: 11%; right: 4%; }
+.public-site .delivery-origin svg, .public-site .delivery-destination svg { flex-shrink: 0; }
+.public-site .delivery-origin strong, .public-site .delivery-destination strong { display: block; font-weight: 600; }
+.public-site .delivery-origin small, .public-site .delivery-destination small { display: block; color: var(--text-muted); font-size: .75em; }
+.public-site .delivery-stamp {
+  position: absolute; left: 8%; bottom: 10%; display: grid; justify-items: center; gap: 5px;
+  max-width: 105px; padding: 10px; background: #ead8de; color: var(--purple-deep);
+  border: 1px solid #d7b8c9; border-radius: 6px; transform: rotate(-7deg); font-size: .69rem; text-align: center;
+  font-family: var(--font-display); box-shadow: 0 4px 10px #51334c12;
+}
+.public-site .delivery-feature-copy p { line-height: 1.8; color: var(--text-body); }
+@media (max-width: 760px) {
+  .public-site .delivery-feature { grid-template-columns: minmax(0, 1fr); }
+  .public-site .delivery-route { max-width: 520px; width: 100%; margin-inline: auto; }
+}

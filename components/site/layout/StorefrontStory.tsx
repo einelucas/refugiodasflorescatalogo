@@ -1,5 +1,5 @@
-import Image from "next/image";
-import { Flower2, PackageCheck, MessageCircle, Truck } from "lucide-react";
+import { DeliveryThread } from "../chenille/DeliveryThread";
+import { Flower2, PackageCheck, MessageCircle, Truck, MapPin, House } from "lucide-react";
 
 const steps = [
   { icon: MessageCircle, title: "Escolha sua peça", text: "Explore a coleção e confira os detalhes de cada produto." },
@@ -16,12 +16,20 @@ const questions = [
 ];
 export function StorefrontStory({ whatsappUrl }: { whatsappUrl: string }) {
   return <>
-    <section className="editorial-story">
-      <div className="editorial-story-image"><Image src="/imagens/hero.webp" alt="Flores do Refúgio" fill sizes="(max-width: 760px) 100vw, 45vw" /></div>
-      <div className="editorial-story-copy"><span className="editorial-kicker">O nosso refúgio</span><h2>Pequenos detalhes, <em>grandes afetos.</em></h2><p>Flores artesanais que celebram o carinho de presentear. Cada peça nasce de um trabalho manual e tem seu próprio encanto.</p><a href="https://www.instagram.com/_refugiodasflores_/" target="_blank" rel="noopener noreferrer" className="editorial-secondary">Conheça nosso ateliê no Instagram</a></div>
-    </section>
     <section id="entrega" className="editorial-delivery-section">
-      <span className="editorial-kicker">Do refúgio até você</span><h2>Seu presente, <em>onde estiver.</em></h2>
+      <div className="delivery-feature">
+        <div className="delivery-route" role="img" aria-label="Ilustração de uma rota de entrega do ateliê em Dourados até sua casa, em qualquer CEP do Brasil">
+          <DeliveryThread />
+          <div className="delivery-origin"><MapPin size={21} /><span><strong>Dourados, MS</strong><small>Nosso ateliê</small></span></div>
+          <div className="delivery-destination"><House size={21} /><span><strong>Sua casa</strong><small>Em todo o Brasil</small></span></div>
+          <div className="delivery-stamp"><PackageCheck size={25} strokeWidth={1.5} /><span>Embalado com carinho</span></div>
+        </div>
+        <div className="delivery-feature-copy">
+          <span className="editorial-kicker">Do refúgio até você</span>
+          <h2>Seu presente, <em>onde estiver.</em></h2>
+          <p>De Dourados para todo o Brasil, cada flor segue cuidadosamente embalada. Consulte o frete e os prazos de entrega para seu CEP.</p>
+        </div>
+      </div>
       <div className="editorial-steps">{steps.map(({icon: Icon,title,text},i)=><article key={title}><span className="editorial-step-index">0{i+1}</span><Icon size={28} strokeWidth={1.4}/><h3>{title}</h3><p>{text}</p></article>)}</div>
     </section>
     <section id="duvidas" className="editorial-faq"><div><span className="editorial-kicker">Vamos conversar?</span><h2>Antes de <em>presentear.</em></h2><p>Se precisar de ajuda, estamos por aqui.</p><a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="editorial-secondary">Fale conosco</a></div><div>{questions.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div></section>
