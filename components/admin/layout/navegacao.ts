@@ -1,4 +1,4 @@
-import { Box, FileText, FolderTree, Package, Boxes, Hammer, Wallet, ChartColumnIncreasing, type LucideIcon } from "lucide-react";
+import { Instagram, Box, FileText, FolderTree, Package, Boxes, Hammer, Wallet, ChartColumnIncreasing, type LucideIcon } from "lucide-react";
 
 export type ItemNavegacaoAdmin = { href: string; rotulo: string; Icone: LucideIcon };
 
@@ -6,6 +6,7 @@ export type ItemNavegacaoAdmin = { href: string; rotulo: string; Icone: LucideIc
 export const NAV_ADMIN: ItemNavegacaoAdmin[] = [
   { href: "/admin/produtos", rotulo: "Produtos", Icone: Package },
   { href: "/admin/categorias", rotulo: "Categorias", Icone: FolderTree },
+  { href: "/admin/instagram", rotulo: "Instagram", Icone: Instagram },
   { href: "/admin/paginas", rotulo: "Páginas", Icone: FileText },
   { href: "/admin/embalagens", rotulo: "Embalagens", Icone: Box },
   { href: "/admin/estoque", rotulo: "Estoque", Icone: Boxes },

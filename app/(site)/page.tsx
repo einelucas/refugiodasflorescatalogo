@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { db } from "@/lib/db";
+import { buscarDestaquesInstagram } from "@/lib/instagram-store";
 import { InstagramHighlights } from "@/components/site/layout/InstagramHighlights";
 import { StorefrontStory } from "@/components/site/layout/StorefrontStory";
 import { montarLinkWhatsApp } from "@/lib/whatsapp";
@@ -45,7 +46,7 @@ export async function generateMetadata({ searchParams }: PropsPagina): Promise<M
 
 export default async function HomePage({ searchParams }: PropsPagina) {
   const { produto: produtoInicialId } = await searchParams;
-  const [categorias, whatsapp] = await Promise.all([
+  const [categorias, whatsapp, destaques] = await Promise.all([
     db.categoria.findMany({
       where: { ativa: true },
       orderBy: { ordem: "asc" },
@@ -58,6 +59,7 @@ export default async function HomePage({ searchParams }: PropsPagina) {
       },
     }),
     buscarWhatsappLoja(),
+    buscarDestaquesInstagram(),
   ]);
 
   return (
@@ -67,7 +69,7 @@ export default async function HomePage({ searchParams }: PropsPagina) {
       produtoInicialId={produtoInicialId}
       categorias={categorias.map(serializarCategoriaCatalogo)}
     />
-    <InstagramHighlights />
+    <InstagramHighlights posts={destaques} />
     <StorefrontStory whatsappUrl={montarLinkWhatsApp(whatsapp, "Olá! Gostaria de informações sobre o catálogo.")} />
     </>
   );

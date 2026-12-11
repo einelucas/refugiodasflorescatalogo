@@ -1,14 +1,12 @@
 import Image from "next/image";
 import { Instagram } from "lucide-react";
 
-const profile = "https://www.instagram.com/_refugiodasflores_/";
-const posts = [
-  { url: "https://www.instagram.com/reel/DeZi6UKq7id/", type: "Reel", image: "/imagens/Buqu%E2%94%9C%C2%AC%20Bella%20var1.png" },
-  { url: "https://www.instagram.com/p/Dgu_BPhEcYU/", type: "Publicação", image: "/imagens/Buqu%E2%94%9C%C2%AC%20de%203%20Girass%E2%94%9C%E2%94%82is.png" },
-  { url: "https://www.instagram.com/p/DgIJSx5kUBN/", type: "Publicação", image: "/imagens/Buqu%E2%94%9C%C2%AC%20Lirio%20do%20Campo%20var%204.png" },
-];
+import type { InstagramPost } from "@/lib/instagram-highlights";
 
-export function InstagramHighlights() {
+const profile = "https://www.instagram.com/_refugiodasflores_/";
+
+export function InstagramHighlights({ posts }: { posts: InstagramPost[] }) {
+  if (!posts.length) return null;
   return (
     <section className="instagram-highlights" id="instagram" aria-labelledby="instagram-heading">
       <div className="instagram-panel">
@@ -18,7 +16,9 @@ export function InstagramHighlights() {
           <p>Criações, bastidores e histórias que florescem em nosso ateliê.</p>
         </div>
         <div className="instagram-gallery">
-          {posts.map(({ url, type, image }, index) => (
+          {posts.map(({ url, image }, index) => {
+            const type = url.includes("/reel/") ? "Reel" : "Publicação";
+            return (
             <a className="instagram-post" href={url} target="_blank" rel="noopener noreferrer"
               key={url} aria-label={type + " em destaque " + (index + 1) + " no Instagram"}>
               <div className="instagram-thumbnail">
@@ -26,9 +26,9 @@ export function InstagramHighlights() {
               </div>
               <span className="instagram-post-link">{type}<Instagram size={15} strokeWidth={1.7} /></span>
             </a>
-          ))}
+          ); })}
         </div>
-        <p className="instagram-preview-note">Capas ilustrativas com fotos do ateliê.</p>
+        {posts.some(post => post.illustrative) && <p className="instagram-preview-note">Capas ilustrativas com fotos do ateliê.</p>}
         <a className="instagram-profile" href={profile} target="_blank" rel="noopener noreferrer">
           <Instagram size={19} strokeWidth={1.7} /> Acompanhe nosso Instagram
         </a>
