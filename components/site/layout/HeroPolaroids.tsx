@@ -51,7 +51,7 @@ export function HeroPolaroids() {
           return (
             <div className={`polaroid-slot${isRevealed ? " is-revealed" : ""}`} key={caption}>
               <div className="polaroid-secret" id={secretId} aria-hidden={!isRevealed}>
-                <span className="polaroid-secret-flower" aria-hidden="true">✿</span>
+                <span className="polaroid-secret-mark" aria-hidden="true" />
                 <span className="polaroid-secret-label">Um segredo do ateliê</span>
                 <p>{secret}</p>
                 <button ref={(element) => { resetButtons.current[index] = element; }} type="button" onClick={() => restore(index)} tabIndex={isRevealed ? 0 : -1}>
