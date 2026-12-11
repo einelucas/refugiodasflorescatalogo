@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Poppins } from "next/font/google";
+import { Cormorant_Garamond, Fraunces, Poppins } from "next/font/google";
 import { Toaster } from "sonner";
 import "./globals.css";
 // CSS do site público, dividido por responsabilidade (ordem em index.css).
@@ -16,6 +16,13 @@ const displayFont = Fraunces({
   weight: ["300", "400", "500", "600", "700"],
   style: ["normal", "italic"],
   variable: "--font-serif",
+});
+
+const brandFont = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["400", "600", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-brand",
 });
 
 const SITE_NOME = "Refúgio das Flores";
@@ -67,7 +74,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pt-BR" className={`${bodyFont.variable} ${displayFont.variable}`} suppressHydrationWarning>
+    <html lang="pt-BR" className={`${bodyFont.variable} ${displayFont.variable} ${brandFont.variable}`} suppressHydrationWarning>
       <body>
         {children}
         <Toaster richColors position="top-center" />

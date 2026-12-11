@@ -34,6 +34,7 @@
   --motion-curve: cubic-bezier(.22, 1, .36, 1);
   --touch-target: 44px;
   --font-display: var(--font-serif), "Fraunces", Georgia, serif;
+  --font-logo: var(--font-brand), "Cormorant Garamond", Georgia, serif;
   --font-body: "Poppins", "Helvetica Neue", sans-serif;
 }
 /* Fonte geral alinhada ao site de referência: Poppins.
