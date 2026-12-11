@@ -36,7 +36,8 @@ test("index.css importa todos os arquivos de styles/site, uma vez cada", () => {
 test("camadas de sobrescrita continuam depois do que sobrescrevem", () => {
   const pos = (f: string) => ordem.indexOf(f);
   assert.equal(ordem[0], "tokens.css");
-  assert.equal(ordem.at(-1), "responsive.css");
+  assert.equal(ordem.at(-1), "editorial.css");
+  assert.ok(pos("editorial.css") > pos("responsive.css"));
   assert.ok(pos("catalog-overrides.css") > pos("product-modal.css"));
   assert.ok(pos("next-adaptation.css") > pos("cart.css"));
   assert.ok(pos("next-adaptation.css") > pos("footer.css"));

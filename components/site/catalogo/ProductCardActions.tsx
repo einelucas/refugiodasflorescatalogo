@@ -51,7 +51,7 @@ export function ProductCardActions({
           onView();
         }}
       >
-        Ver Produto
+        Conhecer a peça
       </button>
     </div>
   );

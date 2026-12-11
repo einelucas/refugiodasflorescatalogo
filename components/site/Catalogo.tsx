@@ -9,7 +9,7 @@ import { CartDrawer } from "./carrinho/CartDrawer";
 import { CatalogEmptyState } from "./catalogo/CatalogEmptyState";
 import { CatalogSearchBar } from "./catalogo/CatalogSearchBar";
 import { CategoryFilter } from "./catalogo/CategoryFilter";
-import { CategorySection } from "./catalogo/CategorySection";
+import { ProductCard } from "./catalogo/ProductCard";
 import { ProductDetailModal } from "./produto/ProductDetailModal";
 
 export function Catalogo({
@@ -23,7 +23,7 @@ export function Catalogo({
 }) {
   const [filtro, setFiltro] = useState("todas");
   const [busca, setBusca] = useState("");
-  const [expandido, setExpandido] = useState<string | null>(null);
+  const [limite, setLimite] = useState(12);
   const [aberto, setAberto] = useState<ProdutoComCategoria | null>(null);
   const { adicionar, abrirCarrinho } = useCarrinho();
 
@@ -78,40 +78,32 @@ export function Catalogo({
       .filter((categoria) => categoria.produtos.length > 0);
   }, [busca, categorias, filtro]);
 
+  const produtos = categoriasVisiveis.flatMap(c => c.produtos.map(produto => ({ produto, categoria: c.nome })));
   return (
     <main id="catalogo" className="catalog-section">
       <div className="editorial-catalog-heading"><span className="editorial-kicker">Coleção artesanal</span><h2>Encontre seu próximo <em>presente.</em></h2><p>Escolha uma peça especial, confira os detalhes e faça seu pedido.</p></div>
       <div className="search-filter-bar">
-        <CatalogSearchBar value={busca} onChange={setBusca} />
+        <CatalogSearchBar value={busca} onChange={(value) => { setBusca(value); setLimite(12); }} />
         <CategoryFilter
           categories={categorias}
           selectedCategory={filtro}
-          onChange={setFiltro}
+          onChange={(value) => { setFiltro(value); setLimite(12); }}
         />
       </div>
 
       <div className="catalog-container">
-        {categoriasVisiveis.map((categoria) => (
-          <CategorySection
-            key={categoria.id}
-            category={categoria}
-            expandedProductId={expandido}
-            onToggleProduct={(produto) =>
-              setExpandido((id) => (id === produto.id ? null : produto.id))
-            }
-            onOpenProduct={(produto) => setAberto({ produto, categoria: categoria.nome })}
-            onBuyProduct={(produto) => {
-              adicionar(produto.id, 1);
-              abrirCarrinho();
-            }}
-            onAddProductToCart={(produto) => {
-              adicionar(produto.id, 1);
-              toast.success(`${produto.nome} adicionado ao carrinho!`, {
-                action: { label: "Ver carrinho", onClick: () => abrirCarrinho() },
-              });
-            }}
-          />
-        ))}
+        <p className="editorial-count" aria-live="polite">{produtos.length} peças encontradas</p>
+        <div className="products-grid">
+          {produtos.slice(0, limite).map(({ produto, categoria }) => (
+            <ProductCard key={produto.id} product={produto} category={categoria}
+              expanded={false} onToggle={() => setAberto({ produto, categoria })}
+              onOpen={() => setAberto({ produto, categoria })}
+              onBuy={() => { adicionar(produto.id, 1); abrirCarrinho(); }}
+              onAddToCart={() => { adicionar(produto.id, 1); toast.success(`${produto.nome} adicionado ao carrinho!`, {action:{label:"Ver carrinho",onClick:abrirCarrinho}}); }}
+            />
+          ))}
+        </div>
+        {produtos.length > limite && <div className="editorial-more"><button type="button" onClick={() => setLimite(v => v + 12)}>Ver mais peças <span>↓</span></button></div>}
       </div>
 
       {categoriasVisiveis.length === 0 && <CatalogEmptyState />}

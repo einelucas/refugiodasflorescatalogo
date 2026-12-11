@@ -31,7 +31,7 @@ export function ProductCard({
       tabIndex={0}
       onClick={onToggle}
       onKeyDown={(event) => {
-        if (event.key === "Enter" || event.key === " ") {
+        if (event.target === event.currentTarget && (event.key === "Enter" || event.key === " ")) {
           event.preventDefault();
           onToggle();
         }
@@ -49,8 +49,8 @@ export function ProductCard({
         {product.descricao && <p className="card-desc">{product.descricao}</p>}
       </div>
 
-      <div className="card-expand" aria-hidden={!expanded}>
-        <p className="card-expand-note">Veja os detalhes ou compre agora mesmo.</p>
+      <div className="card-expand">
+
         <ProductCardActions
           onRequest={product.sobConsulta}
           onBuy={onBuy}
