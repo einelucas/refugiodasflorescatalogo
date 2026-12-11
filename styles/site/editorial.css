@@ -148,18 +148,18 @@
 }
 @media (prefers-reduced-motion: reduce) { .public-site .hero-polaroid { animation: none; } }
 
-/* Compact Instagram gallery with three visible links at every viewport. */
+/* Open editorial gallery: subtle paper grain and a single dividing rule. */
 .public-site .instagram-highlights {
-  padding: clamp(28px, 5vw, 64px) clamp(14px, 5vw, 64px);
+  padding: 0 clamp(20px, 5vw, 64px) clamp(32px, 5vw, 64px);
   scroll-margin-top: 75px;
+  background-color: var(--paper);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)' opacity='.035'/%3E%3C/svg%3E");
 }
 .public-site .instagram-panel {
   max-width: 860px;
   margin: auto;
-  padding: clamp(16px, 4vw, 40px);
-  background: #f6ede7;
-  border: 1px solid #e5d5db;
-  border-radius: 20px;
+  padding-top: clamp(28px, 5vw, 56px);
+  border-top: 1px solid #ded0d5;
 }
 .public-site .instagram-heading { margin-bottom: 22px; }
 .public-site .instagram-heading h2 {
