@@ -132,12 +132,12 @@
 .public-site .polaroid-tape { position: absolute; width: 42%; height: 19px; top: -9px; left: 29%; z-index: 3; background: #d6b8cbcc; transform: rotate(5deg); clip-path: polygon(0 8%,100% 0,95% 23%,100% 45%,95% 68%,100% 95%,0 100%,5% 76%,0 55%,5% 32%); }
 .public-site .hero-polaroid:nth-child(2) .polaroid-tape { background: #dbc4a5bb; }
 .public-site .hero-polaroid:nth-child(3) .polaroid-tape { background: #e4bcbccc; }
-.public-site .polaroid-botanical { position: absolute; color: #ad829d; width: clamp(40px,6vw,84px); height: auto; opacity: .32; z-index: -1; pointer-events: none; }
+.public-site .polaroid-botanical { position: absolute; color: #ad829d; width: clamp(40px,6vw,84px); aspect-ratio: 1; background-color: currentColor; mask: url('/imagens/logo-refugio.svg') center / contain no-repeat; opacity: .32; z-index: -1; pointer-events: none; }
 .public-site .polaroid-botanical-top { top: 0; right: 2%; transform: rotate(18deg); }
 .public-site .polaroid-botanical-bottom { bottom: 22px; left: 0; transform: rotate(-20deg); }
 .public-site .polaroid-note { text-align: center; color: var(--text-muted); font-family: var(--font-display); font-style: italic; font-size: clamp(.8rem,1.5vw,1.05rem); margin-top: 49px; }
-.public-site .hero-artisan-band { display:flex; align-items:center; justify-content:center; gap: clamp(9px,5vw,64px); padding: 18px 12px; background: #e7d6e3; color: var(--purple-deep); font-family: var(--font-display); font-style: italic; font-size: clamp(.85rem,2vw,1.35rem); }
-.public-site .hero-artisan-band svg { color: #996e91; flex-shrink: 0; }
+.public-site .hero-chenille-divider { display: flex; justify-content: center; padding-inline: clamp(22px, 5vw, 72px); }
+.public-site .hero-chenille-thread { display: block; width: min(100%, 540px); height: clamp(38px, 8vw, 60px); pointer-events: none; }
 @keyframes polaroid-arrive { from { opacity: 0; transform: translateY(calc(var(--offset) + 18px)) rotate(var(--tilt)); } to { opacity: 1; transform: translateY(var(--offset)) rotate(var(--tilt)); } }
 @media (hover: hover) { .public-site .hero-polaroid:hover .polaroid-photo img { transform: scale(1.045); } }
 @media (max-width: 760px) {
