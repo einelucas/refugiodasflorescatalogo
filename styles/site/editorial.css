@@ -110,29 +110,49 @@
 /* Handmade album: three real photographs, mounted on paper. */
 .public-site .hero-polaroids { position: relative; isolation: isolate; min-width: 0; padding: 36px 5% 18px; }
 .public-site .polaroid-gallery { display: grid; grid-template-columns: 1fr 1.18fr 1fr; gap: clamp(4px,1.1vw,14px); align-items: center; position: relative; }
-.public-site .hero-polaroid { --tilt: -8deg; --offset: 19px; --delay: 100ms; position: relative; padding: clamp(5px,.7vw,11px); background: #fffdf9; border: 1px solid #e2d1d5; border-radius: 2px; box-shadow: 0 8px 19px #56334b22; transform: translateY(var(--offset)) rotate(var(--tilt)); animation: polaroid-arrive 680ms ease-out var(--delay) both; }
-.public-site .hero-polaroid:nth-child(2) { --tilt: -2deg; --offset: -14px; --delay: 220ms; z-index: 2; }
-.public-site .hero-polaroid:nth-child(3) { --tilt: 8deg; --offset: 27px; --delay: 340ms; }
+.public-site .polaroid-slot { --tilt: -8deg; --offset: 19px; --delay: 100ms; display: grid; position: relative; min-width: 0; }
+.public-site .polaroid-slot:nth-child(2) { --tilt: -2deg; --offset: -14px; --delay: 220ms; z-index: 2; }
+.public-site .polaroid-slot:nth-child(3) { --tilt: 8deg; --offset: 27px; --delay: 340ms; }
+.public-site .hero-polaroid, .public-site .polaroid-secret { grid-area: 1 / 1; min-width: 0; }
+.public-site .hero-polaroid { position: relative; z-index: 1; padding: clamp(5px,.7vw,11px); background: #fffdf9; border: 1px solid #e2d1d5; border-radius: 2px; box-shadow: 0 8px 19px #56334b22; transform: translateY(var(--offset)) rotate(var(--tilt)); animation: polaroid-arrive 680ms ease-out var(--delay) both; }
+.public-site .polaroid-slot.is-revealed .hero-polaroid { pointer-events: none; animation: polaroid-fall 900ms cubic-bezier(.26,.72,.35,1) 260ms forwards; }
+.public-site .polaroid-secret { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(5px,.8vw,12px); padding: clamp(8px,1.5vw,24px); text-align: center; background: #f1e2e8; border: 1px solid #d6b8c6; box-shadow: 0 8px 19px #56334b18; color: var(--purple-deep); transform: translateY(var(--offset)) rotate(var(--tilt)); }
+.public-site .polaroid-secret-flower { font-family: var(--font-logo); font-size: clamp(1.5rem,4vw,3rem); line-height: 1; color: var(--purple-mid); }
+.public-site .polaroid-secret-label { font-family: var(--font-sans); font-size: clamp(.42rem,.75vw,.65rem); font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+.public-site .polaroid-secret p { font-family: var(--font-logo); font-size: clamp(.88rem,2.1vw,1.8rem); font-weight: 600; line-height: 1.05; margin: 0; }
+.public-site .polaroid-secret button { border: 0; border-bottom: 1px solid currentColor; background: none; color: var(--purple-deep); font: 500 clamp(.55rem,.85vw,.75rem) var(--font-sans); padding: 4px 0; cursor: pointer; opacity: 0; pointer-events: none; }
+.public-site .polaroid-slot.is-revealed .polaroid-secret button { opacity: 1; pointer-events: auto; transition: opacity 250ms ease 950ms; }
+.public-site .polaroid-secret button:focus-visible { outline: 2px solid var(--purple-deep); outline-offset: 4px; }
 .public-site .polaroid-photo { position: relative; aspect-ratio: 3/4; overflow: hidden; background: #e9dce1; }
 .public-site .polaroid-photo img { object-fit: cover; transition: transform 650ms ease; }
 .public-site .hero-polaroid figcaption { font-family: var(--font-display); font-style: italic; font-weight: 400; font-size: clamp(.7rem,1.35vw,1.1rem); text-align: center; padding: 10px 0 6px; color: var(--purple-deep); white-space: nowrap; }
-.public-site .polaroid-tape { position: absolute; width: 42%; height: 19px; top: -9px; left: 29%; z-index: 3; background: #d6b8cbcc; transform: rotate(5deg); clip-path: polygon(0 8%,100% 0,95% 23%,100% 45%,95% 68%,100% 95%,0 100%,5% 76%,0 55%,5% 32%); }
-.public-site .hero-polaroid:nth-child(2) .polaroid-tape { background: #dbc4a5bb; }
-.public-site .hero-polaroid:nth-child(3) .polaroid-tape { background: #e4bcbccc; }
+.public-site .polaroid-tape { position: absolute; display: flex; align-items: center; width: 42%; height: 44px; top: -22px; left: 29%; z-index: 3; border: 0; padding: 0; background: transparent; cursor: grab; }
+.public-site .polaroid-tape::before { content: ""; display: block; width: 100%; height: 19px; background: #d6b8cbcc; transform: rotate(5deg); clip-path: polygon(0 8%,100% 0,95% 23%,100% 45%,95% 68%,100% 95%,0 100%,5% 76%,0 55%,5% 32%); transition: transform 220ms ease; }
+.public-site .polaroid-slot:nth-child(2) .polaroid-tape::before { background: #dbc4a5bb; }
+.public-site .polaroid-slot:nth-child(3) .polaroid-tape::before { background: #e4bcbccc; }
+.public-site .polaroid-slot.is-revealed .polaroid-tape::before { animation: polaroid-peel 360ms ease-out both; }
+.public-site .polaroid-tape:hover::before, .public-site .polaroid-tape:focus-visible::before { transform: translateY(-4px) rotate(5deg); }
+.public-site .polaroid-tape:focus-visible { outline: 2px solid var(--purple-deep); outline-offset: 2px; }
 .public-site .polaroid-botanical { position: absolute; color: #ad829d; width: clamp(40px,6vw,84px); aspect-ratio: 1; background-color: currentColor; mask: url('/imagens/logo-refugio.svg') center / contain no-repeat; opacity: .32; z-index: -1; pointer-events: none; }
 .public-site .polaroid-botanical-top { top: 0; right: 2%; transform: rotate(18deg); }
 .public-site .polaroid-note { text-align: center; color: var(--text-muted); font-family: var(--font-display); font-style: italic; font-size: clamp(.8rem,1.5vw,1.05rem); margin-top: 49px; }
 .public-site .hero-chenille-divider { display: flex; justify-content: center; padding-inline: clamp(22px, 5vw, 72px); }
 .public-site .hero-chenille-thread { display: block; width: min(100%, 640px); height: clamp(54px, 13vw, 84px); pointer-events: none; }
 @keyframes polaroid-arrive { from { opacity: 0; transform: translateY(calc(var(--offset) + 18px)) rotate(var(--tilt)); } to { opacity: 1; transform: translateY(var(--offset)) rotate(var(--tilt)); } }
+@keyframes polaroid-peel { to { opacity: 0; transform: translate(-12px,-42px) rotate(-22deg); } }
+@keyframes polaroid-fall { 0% { opacity: 1; transform: translateY(var(--offset)) rotate(var(--tilt)); } 35% { opacity: 1; transform: translateY(calc(var(--offset) + 24px)) rotate(calc(var(--tilt) + 9deg)); } 100% { opacity: 0; transform: translateY(calc(var(--offset) + 125%)) rotate(calc(var(--tilt) + 26deg)); } }
 @media (hover: hover) { .public-site .hero-polaroid:hover .polaroid-photo img { transform: scale(1.045); } }
 @media (max-width: 760px) {
   .public-site .hero-polaroids { padding: 30px 4% 5px; }
   .public-site .hero-polaroid figcaption { padding: 9px 0 5px; font-size: clamp(.64rem,2.9vw,.95rem); }
-  .public-site .polaroid-tape { height: 15px; top: -7px; }
+  .public-site .polaroid-tape::before { height: 15px; }
+  .public-site .polaroid-secret { gap: 4px; padding: 7px; }
+  .public-site .polaroid-secret p { font-size: clamp(.8rem,3.7vw,1.3rem); }
+  .public-site .polaroid-secret-label { font-size: .42rem; }
+  .public-site .polaroid-secret button { font-size: .55rem; }
   .public-site .polaroid-note { margin-top: 43px; }
 }
-@media (prefers-reduced-motion: reduce) { .public-site .hero-polaroid { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .public-site .hero-polaroid, .public-site .polaroid-slot.is-revealed .hero-polaroid, .public-site .polaroid-slot.is-revealed .polaroid-tape::before { animation: none; } .public-site .polaroid-slot.is-revealed .hero-polaroid { opacity: 0; } .public-site .polaroid-slot.is-revealed .polaroid-secret button { transition: none; } }
 
 /* Open editorial gallery: subtle paper grain and a single dividing rule. */
 .public-site .instagram-highlights {
