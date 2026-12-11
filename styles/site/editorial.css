@@ -119,3 +119,31 @@
 @media (max-width: 600px) { .public-site .products-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 28px 12px; padding-inline: 4px; } .public-site .card-name { font-size: 1.15rem; } .public-site .card-desc { font-size: .75rem; } .public-site .card-expand .expand-buttons { flex-direction: column; align-items: stretch; } .public-site .expand-buttons .btn-comprar, .public-site .expand-buttons .btn-add-carrinho, .public-site .expand-buttons .btn-ver { flex: initial; width: 100%; } .public-site .editorial-story, .public-site .editorial-faq { grid-template-columns: 1fr; } .public-site .editorial-story-image { min-height: 0; } .public-site .editorial-steps { gap: 15px; } .public-site .editorial-steps h3 { font-size: 1.2rem; } }
 @media (max-width: 350px) { .public-site .products-grid { grid-template-columns: 1fr; } }
 .public-site .editorial-story-copy { min-width: 0; }
+
+/* Handmade album: three real photographs, mounted on paper. */
+.public-site .hero-polaroids { position: relative; isolation: isolate; min-width: 0; padding: 36px 5% 18px; }
+.public-site .polaroid-gallery { display: grid; grid-template-columns: 1fr 1.18fr 1fr; gap: clamp(4px,1.1vw,14px); align-items: center; position: relative; }
+.public-site .hero-polaroid { --tilt: -8deg; --offset: 19px; --delay: 100ms; position: relative; padding: clamp(5px,.7vw,11px); background: #fffdf9; border: 1px solid #e2d1d5; border-radius: 2px; box-shadow: 0 8px 19px #56334b22; transform: translateY(var(--offset)) rotate(var(--tilt)); animation: polaroid-arrive 680ms ease-out var(--delay) both; }
+.public-site .hero-polaroid:nth-child(2) { --tilt: -2deg; --offset: -14px; --delay: 220ms; z-index: 2; }
+.public-site .hero-polaroid:nth-child(3) { --tilt: 8deg; --offset: 27px; --delay: 340ms; }
+.public-site .polaroid-photo { position: relative; aspect-ratio: 3/4; overflow: hidden; background: #e9dce1; }
+.public-site .polaroid-photo img { object-fit: cover; transition: transform 650ms ease; }
+.public-site .hero-polaroid figcaption { font-family: var(--font-display); font-style: italic; font-weight: 400; font-size: clamp(.7rem,1.35vw,1.1rem); text-align: center; padding: 10px 0 6px; color: var(--purple-deep); white-space: nowrap; }
+.public-site .polaroid-tape { position: absolute; width: 42%; height: 19px; top: -9px; left: 29%; z-index: 3; background: #d6b8cbcc; transform: rotate(5deg); clip-path: polygon(0 8%,100% 0,95% 23%,100% 45%,95% 68%,100% 95%,0 100%,5% 76%,0 55%,5% 32%); }
+.public-site .hero-polaroid:nth-child(2) .polaroid-tape { background: #dbc4a5bb; }
+.public-site .hero-polaroid:nth-child(3) .polaroid-tape { background: #e4bcbccc; }
+.public-site .polaroid-botanical { position: absolute; color: #ad829d; width: clamp(40px,6vw,84px); height: auto; opacity: .32; z-index: -1; pointer-events: none; }
+.public-site .polaroid-botanical-top { top: 0; right: 2%; transform: rotate(18deg); }
+.public-site .polaroid-botanical-bottom { bottom: 22px; left: 0; transform: rotate(-20deg); }
+.public-site .polaroid-note { text-align: center; color: var(--text-muted); font-family: var(--font-display); font-style: italic; font-size: clamp(.8rem,1.5vw,1.05rem); margin-top: 49px; }
+.public-site .hero-artisan-band { display:flex; align-items:center; justify-content:center; gap: clamp(9px,5vw,64px); padding: 18px 12px; background: #e7d6e3; color: var(--purple-deep); font-family: var(--font-display); font-style: italic; font-size: clamp(.85rem,2vw,1.35rem); }
+.public-site .hero-artisan-band svg { color: #996e91; flex-shrink: 0; }
+@keyframes polaroid-arrive { from { opacity: 0; transform: translateY(calc(var(--offset) + 18px)) rotate(var(--tilt)); } to { opacity: 1; transform: translateY(var(--offset)) rotate(var(--tilt)); } }
+@media (hover: hover) { .public-site .hero-polaroid:hover .polaroid-photo img { transform: scale(1.045); } }
+@media (max-width: 760px) {
+  .public-site .hero-polaroids { padding: 30px 4% 5px; }
+  .public-site .hero-polaroid figcaption { padding: 9px 0 5px; font-size: clamp(.64rem,2.9vw,.95rem); }
+  .public-site .polaroid-tape { height: 15px; top: -7px; }
+  .public-site .polaroid-note { margin-top: 43px; }
+}
+@media (prefers-reduced-motion: reduce) { .public-site .hero-polaroid { animation: none; } }

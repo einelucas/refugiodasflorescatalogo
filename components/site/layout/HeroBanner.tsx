@@ -1,9 +1,10 @@
 import Link from "next/link";
-import Image from "next/image";
-import { ArrowDownRight, Truck } from "lucide-react";
+import { HeroPolaroids } from "./HeroPolaroids";
+import { ArrowDownRight, Truck, Flower2 } from "lucide-react";
 
 export function HeroBanner({ whatsappUrl }: { whatsappUrl: string }) {
   return (
+    <>
     <section className="editorial-hero" aria-labelledby="hero-title">
       <div className="editorial-hero-copy">
         <span className="editorial-kicker">Ateliê artesanal · Dourados, MS</span>
@@ -15,10 +16,13 @@ export function HeroBanner({ whatsappUrl }: { whatsappUrl: string }) {
         </div>
         <div className="editorial-delivery"><Truck size={19} aria-hidden="true" /> Enviamos para todo o Brasil</div>
       </div>
-      <figure className="editorial-hero-photo">
-        <Image src="/imagens/hero.webp" alt="Flores artesanais do Refúgio das Flores" fill priority sizes="(max-width: 760px) 100vw, 48vw" />
-        <figcaption>Refúgio das Flores <span>feito à mão, para durar</span></figcaption>
-      </figure>
+      <HeroPolaroids />
     </section>
+    <div className="hero-artisan-band">
+      <span>Feito à mão</span><Flower2 aria-hidden="true" size={18} strokeWidth={1.4} />
+      <span>Peças únicas</span><Flower2 aria-hidden="true" size={18} strokeWidth={1.4} />
+      <span>Flores eternas</span>
+    </div>
+    </>
   );
 }
