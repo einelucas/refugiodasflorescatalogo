@@ -10,6 +10,7 @@ type CatalogSearchBarProps = {
 export function CatalogSearchBar({ value, onChange }: CatalogSearchBarProps) {
   return (
     <label className="search-wrap">
+      <span className="search-label">Buscar no catálogo</span>
       <MagnifyingGlass className="search-icon" size={17} weight="bold" aria-hidden="true" />
       <input
         type="search"

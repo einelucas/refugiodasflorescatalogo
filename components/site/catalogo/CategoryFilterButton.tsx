@@ -10,7 +10,7 @@ type CategoryFilterButtonProps = {
 
 export function CategoryFilterButton({ active, onClick, children }: CategoryFilterButtonProps) {
   return (
-    <button className={`pill ${active ? "active" : ""}`} onClick={onClick} type="button">
+    <button className={`pill ${active ? "active" : ""}`} onClick={onClick} type="button" aria-pressed={active}>
       {children}
     </button>
   );

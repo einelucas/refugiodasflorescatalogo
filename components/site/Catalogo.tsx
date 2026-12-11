@@ -99,14 +99,13 @@ export function Catalogo({
               expanded={false} onToggle={() => setAberto({ produto, categoria })}
               onOpen={() => setAberto({ produto, categoria })}
               onBuy={() => { adicionar(produto.id, 1); abrirCarrinho(); }}
-              onAddToCart={() => { adicionar(produto.id, 1); toast.success(`${produto.nome} adicionado ao carrinho!`, {action:{label:"Ver carrinho",onClick:abrirCarrinho}}); }}
             />
           ))}
         </div>
         {produtos.length > limite && <div className="editorial-more"><button type="button" onClick={() => setLimite(v => v + 12)}>Ver mais peças <span>↓</span></button></div>}
       </div>
 
-      {categoriasVisiveis.length === 0 && <CatalogEmptyState />}
+      {categoriasVisiveis.length === 0 && <CatalogEmptyState onReset={() => { setBusca(""); setFiltro("todas"); setLimite(12); }} />}
 
       {aberto && (
         <ProductDetailModal

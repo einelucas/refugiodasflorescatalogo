@@ -5,7 +5,7 @@ import { ArrowUp } from "@phosphor-icons/react";
 
 // Só aparece depois que a pessoa já rolou um bom trecho — perto do
 // ponto em que o header já sumiu e a busca virou sticky.
-const LIMIAR_EXIBICAO = 480;
+const LIMIAR_EXIBICAO = 1400;
 
 export function BotaoVoltarTopo() {
   const [visivel, setVisivel] = useState(false);

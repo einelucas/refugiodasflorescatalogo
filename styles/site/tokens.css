@@ -29,6 +29,10 @@
   --shadow-glow: 0 0 60px rgba(140, 63, 175, 0.22);
 
   --ease-smooth: cubic-bezier(0.34, 1.02, 0.64, 1);
+  --motion-quick: 180ms;
+  --motion-gentle: 320ms;
+  --motion-curve: cubic-bezier(.22, 1, .36, 1);
+  --touch-target: 44px;
   --font-display: var(--font-serif), "Fraunces", Georgia, serif;
   --font-body: "Poppins", "Helvetica Neue", sans-serif;
 }

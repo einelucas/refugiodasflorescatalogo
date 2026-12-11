@@ -13,7 +13,6 @@ type ProductCardProps = {
   onToggle: () => void;
   onOpen: () => void;
   onBuy: () => void;
-  onAddToCart: () => void;
 };
 
 export function ProductCard({
@@ -23,7 +22,6 @@ export function ProductCard({
   onToggle,
   onOpen,
   onBuy,
-  onAddToCart,
 }: ProductCardProps) {
   return (
     <article
@@ -54,7 +52,6 @@ export function ProductCard({
         <ProductCardActions
           onRequest={product.sobConsulta}
           onBuy={onBuy}
-          onAddToCart={onAddToCart}
           onView={onOpen}
         />
       </div>

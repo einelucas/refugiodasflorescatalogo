@@ -10,7 +10,6 @@ type CategorySectionProps = {
   onToggleProduct: (product: ProdutoCatalogo) => void;
   onOpenProduct: (product: ProdutoCatalogo) => void;
   onBuyProduct: (product: ProdutoCatalogo) => void;
-  onAddProductToCart: (product: ProdutoCatalogo) => void;
 };
 
 export function CategorySection({
@@ -19,7 +18,6 @@ export function CategorySection({
   onToggleProduct,
   onOpenProduct,
   onBuyProduct,
-  onAddProductToCart,
 }: CategorySectionProps) {
   return (
     <section className="category-section">
@@ -34,7 +32,6 @@ export function CategorySection({
             onToggle={() => onToggleProduct(product)}
             onOpen={() => onOpenProduct(product)}
             onBuy={() => onBuyProduct(product)}
-            onAddToCart={() => onAddProductToCart(product)}
           />
         ))}
       </div>

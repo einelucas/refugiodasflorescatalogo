@@ -267,7 +267,6 @@
 }
 
 /* Shared, restrained motion across the storefront. */
-.public-site { --motion-quick: 180ms; --motion-gentle: 320ms; --motion-curve: cubic-bezier(.22, 1, .36, 1); }
 .public-site .catalog-section { background: linear-gradient(180deg, var(--paper) 0%, var(--paper) 88%, #f9f4ef 100%); }
 .public-site .instagram-highlights { background-color: #f9f4ef; }
 .public-site .editorial-delivery-section { background: linear-gradient(180deg, #f9f4ef 0%, #f7f1ec 12%, #f7f1ec 88%, #fbf7f3 100%); }
@@ -397,6 +396,41 @@ html:has(.public-site) { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) {
   html:has(.public-site) { scroll-behavior: auto; }
   .public-site .editorial-faq-answer { transition: none; }
+}
+
+/* Catalog usability refinements. */
+.public-site .search-wrap { display: grid; gap: 7px; }
+.public-site .search-label { color: var(--text-body); font-size: .82rem; font-weight: 600; }
+.public-site .search-icon { top: auto; bottom: 15px; transform: none; }
+.public-site .search-input { min-height: var(--touch-target); }
+.public-site .pill { min-height: var(--touch-target); font-size: .84rem; }
+.public-site .card-category { font-size: .73rem; }
+.public-site .card-desc { font-size: .88rem; }
+.public-site .expand-buttons .btn-comprar,
+.public-site .expand-buttons .btn-ver { min-height: var(--touch-target); font-size: .86rem; }
+.public-site .expand-buttons .btn-comprar { order: -2; flex: 1 1 100%; }
+.public-site .expand-buttons .btn-ver { order: 0; flex: 1 1 100%; padding: 9px 0; }
+.public-site .expand-buttons .btn-ver--primary { justify-content: center; background: var(--purple-deep); color: #fff; border-radius: 5px; padding: 10px; }
+.public-site .expand-buttons .btn-ver--primary:hover { background: var(--purple-mid); color: #fff; }
+.public-site .empty-state button,
+.public-site .cart-empty button { min-height: var(--touch-target); margin-top: 22px; padding: 10px 20px; border-radius: 5px; background: var(--purple-deep); color: #fff; font-size: .86rem; font-weight: 500; transition: background-color var(--motion-quick) ease; }
+.public-site .empty-state button:hover,
+.public-site .cart-empty button:hover { background: var(--purple-mid); }
+.public-site .card-carousel-arrow,
+.public-site .modal-carousel-arrow { min-width: var(--touch-target); min-height: var(--touch-target); }
+@media (max-width: 760px) {
+  .public-site .site-header-bar-inner { flex-wrap: wrap; gap: 8px 0; padding-bottom: 0; }
+  .public-site .site-header-brand { order: 1; }
+  .public-site .site-header-cart { order: 2; }
+  .public-site .editorial-nav { order: 3; display: flex; width: 100%; gap: 4px; overflow-x: auto; scrollbar-width: none; border-top: 1px solid #e4d7dd; }
+  .public-site .editorial-nav a { display: inline-flex; align-items: center; justify-content: center; flex: 1 0 auto; min-height: var(--touch-target); padding: 0 12px; white-space: nowrap; font-size: .8rem; }
+  .public-site .catalog-section,
+  .public-site .editorial-delivery-section,
+  .public-site .editorial-faq,
+  .public-site .instagram-highlights { scroll-margin-top: 112px; }
+  .public-site .products-grid { gap: 30px 14px; }
+  .public-site .card-desc { font-size: .84rem; }
+  .public-site .expand-buttons .btn-ver--primary { color: #fff; }
 }
 
 /* The chenille thread connects each stage of the order. */

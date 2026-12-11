@@ -114,7 +114,10 @@ export function CartDrawer({ categorias, whatsapp }: CartDrawerProps) {
           </h2>
 
           {itensResolvidos.length === 0 ? (
-            <CartEmptyState />
+            <CartEmptyState onBrowse={() => {
+              fecharCarrinho();
+              requestAnimationFrame(() => document.getElementById("catalogo")?.scrollIntoView({ behavior: "smooth" }));
+            }} />
           ) : (
             <>
               <div className="cart-item-list">
