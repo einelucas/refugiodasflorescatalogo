@@ -31,7 +31,13 @@
 .public-site .editorial-button { background: var(--purple-deep); color: white; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 15px 23px; border-radius: 6px; font-size: .86rem; font-weight: 500; }
 .public-site .editorial-button:hover { background: var(--purple-mid); }
 .public-site .editorial-secondary { font-size: .86rem; border-bottom: 1px solid currentColor; padding-block: 5px; }
-.public-site .editorial-delivery { display: flex; gap: 10px; align-items: center; color: var(--text-muted); font-size: .78rem; margin-top: 34px; padding-top: 22px; border-top: 1px solid #dfd0d4; }
+.public-site .editorial-delivery { display: inline-flex; gap: 10px; align-items: center; color: var(--purple-deep); margin-top: 28px; padding: 9px 13px 9px 9px; border: 1px solid #e1d2dc; background: #f4ecef; border-radius: 12px; max-width: 100%; transition: background .2s, border-color .2s; }
+.public-site .editorial-delivery:hover { background: #eee1e8; border-color: #c7acbf; }
+.public-site .editorial-delivery-icon { display: grid; place-items: center; width: 38px; height: 38px; flex-shrink: 0; border-radius: 50%; background: #e9dce6; }
+.public-site .editorial-delivery-copy { display: grid; gap: 3px; line-height: 1.35; }
+.public-site .editorial-delivery-copy strong { font-size: .78rem; font-weight: 600; }
+.public-site .editorial-delivery-copy small { color: var(--text-muted); font-size: .68rem; }
+.public-site .editorial-delivery-arrow { flex-shrink: 0; margin-left: 4px; color: var(--purple-mid); }
 .public-site .editorial-hero-photo { position: relative; min-height: 410px; aspect-ratio: 1 / 1.05; background: #e7d7dc; border-radius: 110px 12px 12px 12px; overflow: hidden; }
 .public-site .editorial-hero-photo img { object-fit: cover; }
 .public-site .editorial-hero-photo figcaption { position: absolute; bottom: 20px; left: 20px; right: 20px; background: #faf6f1f2; padding: 14px 18px; font-family: var(--font-display); font-size: 1.25rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; border-radius: 4px; }
@@ -67,7 +73,7 @@
 .public-site .editorial-announcement { background: #eadce3; color: #573852; text-align: center; font-size: .7rem; letter-spacing: .04em; padding: 9px 12px; }
 .public-site .editorial-announcement span { margin-inline: 5px; }
 .public-site .site-header-logo-ring { box-shadow: none; }
-.public-site .catalog-section { background: var(--paper); border-top: 1px solid #e5d9dc; }
+.public-site .catalog-section { background: var(--paper); border-top: 0; }
 .public-site .search-filter-bar { position: relative; top: auto; background: transparent; padding: 0 12px 22px; display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; }
 .public-site .search-wrap { max-width: 330px; flex: 1 1 240px; margin: 0; }
 .public-site .filter-pills { flex: 2 1 500px; flex-wrap: wrap; overflow: visible; mask-image: none; -webkit-mask-image: none; }
@@ -134,10 +140,9 @@
 .public-site .hero-polaroid:nth-child(3) .polaroid-tape { background: #e4bcbccc; }
 .public-site .polaroid-botanical { position: absolute; color: #ad829d; width: clamp(40px,6vw,84px); aspect-ratio: 1; background-color: currentColor; mask: url('/imagens/logo-refugio.svg') center / contain no-repeat; opacity: .32; z-index: -1; pointer-events: none; }
 .public-site .polaroid-botanical-top { top: 0; right: 2%; transform: rotate(18deg); }
-.public-site .polaroid-botanical-bottom { bottom: 22px; left: 0; transform: rotate(-20deg); }
 .public-site .polaroid-note { text-align: center; color: var(--text-muted); font-family: var(--font-display); font-style: italic; font-size: clamp(.8rem,1.5vw,1.05rem); margin-top: 49px; }
 .public-site .hero-chenille-divider { display: flex; justify-content: center; padding-inline: clamp(22px, 5vw, 72px); }
-.public-site .hero-chenille-thread { display: block; width: min(100%, 540px); height: clamp(38px, 8vw, 60px); pointer-events: none; }
+.public-site .hero-chenille-thread { display: block; width: min(100%, 640px); height: clamp(54px, 13vw, 84px); pointer-events: none; }
 @keyframes polaroid-arrive { from { opacity: 0; transform: translateY(calc(var(--offset) + 18px)) rotate(var(--tilt)); } to { opacity: 1; transform: translateY(var(--offset)) rotate(var(--tilt)); } }
 @media (hover: hover) { .public-site .hero-polaroid:hover .polaroid-photo img { transform: scale(1.045); } }
 @media (max-width: 760px) {

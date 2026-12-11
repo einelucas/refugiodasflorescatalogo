@@ -6,6 +6,7 @@ import { drawThread, prepareThread } from "@/lib/chenille/engine";
 import { bezier, resample } from "@/lib/chenille/paths";
 import type { Point } from "@/lib/chenille/types";
 import { ChenilleCanvas } from "./ChenilleCanvas";
+import { storefrontThreadStyle } from "./threadStyle";
 
 function setup() {
   const curves: [Point, Point, Point, Point][] = [
@@ -18,7 +19,7 @@ function setup() {
     const segment = bezier(...curve, 48);
     return index ? segment.slice(1) : segment;
   }), 1.25);
-  const thread = prepareThread({ points, thickness: 2.4, color: "#ad829d", shadow: "#805879", seed: 18 });
+  const thread = prepareThread({ points, ...storefrontThreadStyle, seed: 18 });
 
   return {
     draw({ ctx, width, height }: CanvasFrame) {

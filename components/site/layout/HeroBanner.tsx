@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { HeroPolaroids } from "./HeroPolaroids";
-import { ArrowDownRight, Truck } from "lucide-react";
+import { ArrowDownRight, Truck, ChevronRight } from "lucide-react";
 import { HeroChenilleDivider } from "../chenille/HeroChenilleDivider";
 
 export function HeroBanner({ whatsappUrl }: { whatsappUrl: string }) {
@@ -15,7 +15,11 @@ export function HeroBanner({ whatsappUrl }: { whatsappUrl: string }) {
           <Link href="/#catalogo" className="editorial-button">Explorar catálogo <ArrowDownRight size={19} /></Link>
           <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="editorial-secondary">Conversar com o ateliê</a>
         </div>
-        <div className="editorial-delivery"><Truck size={19} aria-hidden="true" /> Enviamos para todo o Brasil</div>
+        <Link href="/#entrega" className="editorial-delivery">
+          <span className="editorial-delivery-icon"><Truck size={20} strokeWidth={1.6} aria-hidden="true" /></span>
+          <span className="editorial-delivery-copy"><strong>Enviamos para todo o Brasil</strong><small>Do nosso ateliê até você</small></span>
+          <ChevronRight size={17} aria-hidden="true" className="editorial-delivery-arrow" />
+        </Link>
       </div>
       <HeroPolaroids />
     </section>

@@ -13,7 +13,6 @@ export function HeroPolaroids() {
   return (
     <div className="hero-polaroids" aria-label="Uma seleção de criações do Refúgio das Flores">
       <span className="polaroid-botanical polaroid-botanical-top" aria-hidden="true" />
-      <span className="polaroid-botanical polaroid-botanical-bottom" aria-hidden="true" />
       <div className="polaroid-gallery">
         {photos.map(({ image, caption, alt }) => (
           <figure className="hero-polaroid" key={caption}>
