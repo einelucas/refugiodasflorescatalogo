@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { upload } from "@vercel/blob/client";
-import { ArrowDown, ArrowUp, ImagePlus, Plus, Save, Trash2 } from "lucide-react";
+import { ArrowDown, ArrowUp, ImagePlus, Plus, RefreshCw, Save, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -13,13 +13,28 @@ import { Switch } from "@/components/ui/switch";
 import { PASTA_UPLOAD_PRODUTOS, TIPOS_IMAGEM_ACEITOS } from "@/config/upload";
 import { erroArquivoImagem } from "@/lib/admin/produto/formulario";
 import { converterParaWebp } from "@/lib/client/converter-para-webp";
-import { instagramPostsSchema, MAX_INSTAGRAM_POSTS, type InstagramPost } from "@/lib/instagram-highlights";
+import { instagramPostsSchema, instagramLikeCount, MAX_INSTAGRAM_POSTS, type InstagramPost } from "@/lib/instagram-highlights";
 
-export function InstagramManager({ initialPosts }: { initialPosts: InstagramPost[] }) {
+export function InstagramManager({ initialPosts, configured, initialLikes }: { initialPosts: InstagramPost[]; configured: boolean; initialLikes: Record<string, number> }) {
   const [posts, setPosts] = useState(initialPosts);
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState<number | null>(null);
-  const busy = saving || uploading !== null;
+  const [syncing, setSyncing] = useState(false);
+  const [likes, setLikes] = useState(initialLikes);
+  const busy = saving || syncing || uploading !== null;
+
+  async function syncLikes() {
+    setSyncing(true);
+    try {
+      const response = await fetch("/api/admin/instagram/sync", { method: "POST" });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.erro);
+      setLikes(result.likes);
+      toast.success(Object.keys(result.likes).length ? "Curtidas sincronizadas." : "Nenhuma curtida disponível para os links salvos.");
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Falha na sincronização.");
+    } finally { setSyncing(false); }
+  }
 
   function update(index: number, patch: Partial<InstagramPost>) {
     setPosts(items => items.map((item, i) => i === index ? { ...item, ...patch } : item));
@@ -74,6 +89,13 @@ export function InstagramManager({ initialPosts }: { initialPosts: InstagramPost
 
   return (
     <div className="space-y-4">
+      <Card><CardContent className="flex flex-wrap items-center justify-between gap-3 p-4">
+        <div>
+          <p className="text-sm font-medium">{configured ? "Token configurado" : "Instagram aguardando conexão"}</p>
+          <p className="text-xs text-muted-foreground">{configured ? "Atualização automática a cada 6 horas sob acesso. Salve novos links antes de sincronizar." : "Configure INSTAGRAM_ACCESS_TOKEN na Vercel para habilitar as curtidas."}</p>
+        </div>
+        <Button variant="outline" disabled={!configured || busy} onClick={syncLikes}><RefreshCw size={16} className={syncing ? "animate-spin" : ""} /> Sincronizar curtidas</Button>
+      </CardContent></Card>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-sm text-muted-foreground">{posts.length} de {MAX_INSTAGRAM_POSTS} destaques</p>
         <div className="flex flex-wrap gap-2">
@@ -100,6 +122,7 @@ export function InstagramManager({ initialPosts }: { initialPosts: InstagramPost
               <div className="relative mx-auto aspect-[3/4] max-h-64 w-full overflow-hidden rounded-lg bg-muted">
                 {post.image ? <Image src={post.image} alt="Prévia da capa" fill sizes="(max-width: 768px) 80vw, 300px" className="object-cover" /> : <div className="grid h-full place-items-center text-muted-foreground"><ImagePlus size={32} /></div>}
               </div>
+              <p className="text-sm text-muted-foreground">{instagramLikeCount(likes, post.url) === undefined ? "Curtidas indisponíveis" : new Intl.NumberFormat("pt-BR").format(instagramLikeCount(likes, post.url) ?? 0) + " curtidas"}</p>
               <div className="space-y-2">
                 <Label htmlFor={"cover-" + index}>Foto de capa</Label>
                 <Input id={"cover-" + index} type="file" accept={TIPOS_IMAGEM_ACEITOS.join(",")} disabled={busy}

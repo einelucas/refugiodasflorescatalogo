@@ -47,3 +47,13 @@ export const DEFAULT_INSTAGRAM_POSTS: InstagramPost[] = [
   { url: "https://www.instagram.com/p/Dgu_BPhEcYU/", image: "/imagens/Buqu%E2%94%9C%C2%AC%20de%203%20Girass%E2%94%9C%E2%94%82is.png", illustrative: true },
   { url: "https://www.instagram.com/p/DgIJSx5kUBN/", image: "/imagens/Buqu%E2%94%9C%C2%AC%20Lirio%20do%20Campo%20var%204.png", illustrative: true },
 ];
+
+export function instagramShortcode(url: string) {
+  try { return new URL(url).pathname.match(/^\/(?:p|reel)\/([\w-]+)\/?$/)?.[1]; }
+  catch { return undefined; }
+}
+
+export function instagramLikeCount(likes: Record<string, number>, url: string): number | undefined {
+  const code = instagramShortcode(url);
+  return code && Object.prototype.hasOwnProperty.call(likes, code) ? likes[code] : undefined;
+}

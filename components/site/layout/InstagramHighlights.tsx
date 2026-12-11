@@ -1,11 +1,11 @@
 import Image from "next/image";
-import { Instagram } from "lucide-react";
+import { Heart, Instagram } from "lucide-react";
 
-import type { InstagramPost } from "@/lib/instagram-highlights";
+import { instagramLikeCount, type InstagramPost } from "@/lib/instagram-highlights";
 
 const profile = "https://www.instagram.com/_refugiodasflores_/";
 
-export function InstagramHighlights({ posts }: { posts: InstagramPost[] }) {
+export function InstagramHighlights({ posts, likes }: { posts: InstagramPost[]; likes: Record<string, number> }) {
   if (!posts.length) return null;
   return (
     <section className="instagram-highlights" id="instagram" aria-labelledby="instagram-heading">
@@ -17,6 +17,7 @@ export function InstagramHighlights({ posts }: { posts: InstagramPost[] }) {
         </div>
         <div className="instagram-gallery">
           {posts.map(({ url, image }, index) => {
+            const count = instagramLikeCount(likes, url);
             const type = url.includes("/reel/") ? "Reel" : "Publicação";
             return (
             <a className="instagram-post" href={url} target="_blank" rel="noopener noreferrer"
@@ -24,7 +25,7 @@ export function InstagramHighlights({ posts }: { posts: InstagramPost[] }) {
               <div className="instagram-thumbnail">
                 <Image src={image} alt="" fill sizes="(max-width: 760px) 29vw, 230px" />
               </div>
-              <span className="instagram-post-link">{type}<Instagram size={15} strokeWidth={1.7} /></span>
+              <span className="instagram-post-link">{count === undefined ? type : <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }} aria-label={`${count} curtidas`}><Heart size={14} strokeWidth={1.7} />{new Intl.NumberFormat("pt-BR", { notation: "compact", maximumFractionDigits: 1 }).format(count)}</span>}<Instagram size={15} strokeWidth={1.7} /></span>
             </a>
           ); })}
         </div>

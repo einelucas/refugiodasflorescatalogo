@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { db } from "@/lib/db";
+import { buscarCurtidasInstagram } from "@/lib/instagram-likes";
 import { buscarDestaquesInstagram } from "@/lib/instagram-store";
 import { InstagramHighlights } from "@/components/site/layout/InstagramHighlights";
 import { StorefrontStory } from "@/components/site/layout/StorefrontStory";
@@ -69,7 +70,7 @@ export default async function HomePage({ searchParams }: PropsPagina) {
       produtoInicialId={produtoInicialId}
       categorias={categorias.map(serializarCategoriaCatalogo)}
     />
-    <InstagramHighlights posts={destaques} />
+    <InstagramHighlights posts={destaques} likes={await buscarCurtidasInstagram(destaques)} />
     <StorefrontStory whatsappUrl={montarLinkWhatsApp(whatsapp, "Olá! Gostaria de informações sobre o catálogo.")} />
     </>
   );
