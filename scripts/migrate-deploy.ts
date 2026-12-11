@@ -16,6 +16,19 @@ async function migrate() {
 
   const maxAttempts = 5;
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    // A read-only status check avoids acquiring a migration lock on UI-only deploys.
+    // Prisma returns zero only when the migration history is up to date.
+    const status = spawnSync(process.execPath, [
+      resolve("node_modules/prisma/build/index.js"), "migrate", "status",
+    ], { env, encoding: "utf8" });
+    if (status.error) throw status.error;
+    if (status.status === 0) {
+      process.stdout.write(status.stdout ?? "");
+      process.stderr.write(status.stderr ?? "");
+      console.log("Database migration history is up to date.");
+      return;
+    }
+
     const result = spawnSync(process.execPath, [
       resolve("node_modules/prisma/build/index.js"), "migrate", "deploy",
     ], { env, encoding: "utf8" });
