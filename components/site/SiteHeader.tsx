@@ -6,8 +6,6 @@ import { CarrinhoBotao } from "./CarrinhoBotao";
 // direita pro ícone do carrinho (com contador).
 export function SiteHeader() {
   return (
-    <>
-    <div className="editorial-announcement">Feito em Dourados, MS <span>·</span> Enviamos para todo o Brasil</div>
     <header className="site-header-bar">
       <div className="site-header-bar-inner">
         <Link href="/" className="site-header-brand" aria-label="Ir para o início">
@@ -21,6 +19,5 @@ export function SiteHeader() {
         <CarrinhoBotao />
       </div>
     </header>
-    </>
   );
 }

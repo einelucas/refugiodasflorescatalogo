@@ -11,7 +11,6 @@ type SiteFooterProps = {
 export function SiteFooter({ whatsappUrl, paginas }: SiteFooterProps) {
   return (
     <footer id="atendimento" className="site-footer">
-      <div className="editorial-footer-intro"><span className="editorial-kicker">Feito com carinho</span><h2>Um presente que <em>fica.</em></h2><p>Precisa de ajuda para escolher? Converse com nosso ateliê.</p><a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="editorial-button">Falar com o ateliê</a></div>
       <div className="footer-inner">
         <div className="footer-grid">
           <div className="footer-col footer-col-brand">
@@ -21,17 +20,6 @@ export function SiteFooter({ whatsappUrl, paginas }: SiteFooterProps) {
               <p className="footer-brand">Refúgio das Flores</p>
             </div>
             <p className="footer-tagline-mini">Flores eternas feitas à mão</p>
-
-            <p className="footer-location">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/imagens/location.png" alt="" loading="lazy" className="footer-info-icon" />
-              Dourados - MS
-            </p>
-            <p className="footer-shipping">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/imagens/express-delivery.png" alt="" loading="lazy" className="footer-info-icon" />
-              Enviamos para todo o Brasil
-            </p>
           </div>
 
           <FooterSocialLinks whatsappUrl={whatsappUrl} />
@@ -40,6 +28,13 @@ export function SiteFooter({ whatsappUrl, paginas }: SiteFooterProps) {
 
         <div className="footer-bottom">
           <p className="footer-copy">© 2026 Refúgio das Flores · Todos os direitos reservados</p>
+          <div className="footer-developer">
+            <span>Desenvolvido por</span>
+            <a href="https://www.instagram.com/nexotiva" target="_blank" rel="noopener noreferrer" aria-label="Nexotiva no Instagram">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/imagens/nexotiva-logo.png" alt="Nexotiva" width="108" height="34" loading="lazy" />
+            </a>
+          </div>
         </div>
       </div>
     </footer>

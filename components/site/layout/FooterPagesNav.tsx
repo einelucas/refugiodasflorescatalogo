@@ -8,7 +8,7 @@ export function FooterPagesNav({ paginas }: { paginas: PaginaMenu[] }) {
   if (paginas.length === 0) return null;
 
   return (
-    <div className="footer-col">
+    <div className="footer-col footer-col-pages">
       <h3 className="footer-col-title">Páginas</h3>
       <nav className="footer-pages" aria-label="Páginas institucionais">
         {paginas.map((pagina) => (
