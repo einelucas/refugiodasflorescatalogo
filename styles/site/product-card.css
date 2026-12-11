@@ -176,6 +176,8 @@
   font-weight: 600;
   color: var(--text-dark);
   line-height: 1.25;
+  /* Reserve two lines, matching the title clamp at every responsive font size. */
+  min-block-size: 2lh;
   margin-bottom: 4px;
   display: -webkit-box;
   -webkit-line-clamp: 2;
