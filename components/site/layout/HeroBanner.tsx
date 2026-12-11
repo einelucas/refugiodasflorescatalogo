@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { HeroPolaroids } from "./HeroPolaroids";
-import { ArrowDownRight, Truck, Flower2 } from "lucide-react";
+import { ArrowDownRight, Truck } from "lucide-react";
+import { HeroChenilleDivider } from "../chenille/HeroChenilleDivider";
 
 export function HeroBanner({ whatsappUrl }: { whatsappUrl: string }) {
   return (
@@ -18,11 +19,7 @@ export function HeroBanner({ whatsappUrl }: { whatsappUrl: string }) {
       </div>
       <HeroPolaroids />
     </section>
-    <div className="hero-artisan-band">
-      <span>Feito à mão</span><Flower2 aria-hidden="true" size={18} strokeWidth={1.4} />
-      <span>Peças únicas</span><Flower2 aria-hidden="true" size={18} strokeWidth={1.4} />
-      <span>Flores eternas</span>
-    </div>
+    <HeroChenilleDivider />
     </>
   );
 }
