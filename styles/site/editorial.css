@@ -147,3 +147,81 @@
   .public-site .polaroid-note { margin-top: 43px; }
 }
 @media (prefers-reduced-motion: reduce) { .public-site .hero-polaroid { animation: none; } }
+
+/* Featured Instagram posts, immediately after the collection. */
+.public-site .instagram-highlights {
+  background: #f1e6e9;
+  padding: clamp(42px, 7vw, 96px) clamp(20px, 6vw, 86px);
+  scroll-margin-top: 75px;
+}
+.public-site .instagram-heading {
+  max-width: 1260px;
+  margin: 0 auto 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 22px;
+}
+.public-site .instagram-heading h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 5vw, 4.8rem);
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: -.035em;
+  margin: 16px 0;
+}
+.public-site .instagram-heading em { color: var(--purple-mid); }
+.public-site .instagram-heading p { color: var(--text-body); line-height: 1.7; max-width: 48ch; }
+.public-site .instagram-profile {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 16px;
+  border: 1px solid #c7acbf;
+  border-radius: 6px;
+  font-size: .83rem;
+  color: var(--purple-deep);
+}
+.public-site .instagram-gallery {
+  max-width: 1260px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  align-items: start;
+}
+.public-site .instagram-post {
+  min-width: 0;
+  overflow: hidden;
+  background: #fffdf9;
+  border: 1px solid #dfced8;
+  border-radius: 8px;
+  transition: box-shadow .25s ease, transform .25s ease;
+}
+.public-site .instagram-embed {
+  display: block;
+  width: 100%;
+  height: clamp(455px, 43vw, 610px);
+  border: 0;
+  background: #fffdf9;
+}
+.public-site .instagram-post-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 12px;
+  border-top: 1px solid #e9dce3;
+  font-size: .73rem;
+  color: var(--purple-deep);
+}
+.public-site .instagram-post-link span { display: inline-flex; align-items: center; gap: 5px; }
+@media (hover: hover) {
+  .public-site .instagram-post:hover { transform: translateY(-3px); box-shadow: 0 10px 24px #57385213; }
+  .public-site .instagram-profile:hover { background: #fffaf7; }
+}
+@media (max-width: 900px) {
+  .public-site .instagram-gallery { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(82vw, 360px); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 14px; }
+  .public-site .instagram-post { scroll-snap-align: start; }
+}

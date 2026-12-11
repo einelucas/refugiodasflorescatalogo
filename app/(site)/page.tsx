@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { db } from "@/lib/db";
+import { InstagramHighlights } from "@/components/site/layout/InstagramHighlights";
 import { StorefrontStory } from "@/components/site/layout/StorefrontStory";
 import { montarLinkWhatsApp } from "@/lib/whatsapp";
 import { Catalogo } from "@/components/site/Catalogo";
@@ -66,6 +67,7 @@ export default async function HomePage({ searchParams }: PropsPagina) {
       produtoInicialId={produtoInicialId}
       categorias={categorias.map(serializarCategoriaCatalogo)}
     />
+    <InstagramHighlights />
     <StorefrontStory whatsappUrl={montarLinkWhatsApp(whatsapp, "Olá! Gostaria de informações sobre o catálogo.")} />
     </>
   );
