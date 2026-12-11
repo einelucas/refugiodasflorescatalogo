@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { Flower2 } from "lucide-react";
 const photo0 = "/imagens/buqu%E2%94%9C%C2%AC%20de%20L%E2%94%9C%C2%A1rios.png";
 const photo1 = "/imagens/Buqu%E2%94%9C%C2%AC%20com%206%20Girass%E2%94%9C%E2%94%82is%20e%2013%20Margaridas.png";
 const photo2 = "/imagens/Buqu%E2%94%9C%C2%AC%20Bella%20var2.png";
@@ -13,8 +12,8 @@ const photos = [
 export function HeroPolaroids() {
   return (
     <div className="hero-polaroids" aria-label="Uma seleção de criações do Refúgio das Flores">
-      <Flower2 className="polaroid-botanical polaroid-botanical-top" aria-hidden="true" strokeWidth={1} />
-      <Flower2 className="polaroid-botanical polaroid-botanical-bottom" aria-hidden="true" strokeWidth={1} />
+      <span className="polaroid-botanical polaroid-botanical-top" aria-hidden="true" />
+      <span className="polaroid-botanical polaroid-botanical-bottom" aria-hidden="true" />
       <div className="polaroid-gallery">
         {photos.map(({ image, caption, alt }) => (
           <figure className="hero-polaroid" key={caption}>
