@@ -15,6 +15,7 @@ export function SiteHeader() {
           </span>
           <span className="site-header-wordmark">Refúgio das Flores</span>
         </Link>
+        <nav className="editorial-nav" aria-label="Navegação principal"><Link href="/#catalogo">Catálogo</Link><Link href="/#atendimento">Atendimento</Link></nav>
         <CarrinhoBotao />
       </div>
     </header>

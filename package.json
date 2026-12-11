@@ -13,9 +13,7 @@
     "db:studio": "prisma studio",
     "db:seed": "tsx prisma/seed.ts",
     "db:seed:dry": "cross-env DRY_RUN=1 tsx prisma/seed.ts",
-    "intro:render": "node scripts/intro-render/prepare.mjs",
-    "prebuild": "npm run intro:render",
-    "predev": "npm run intro:render"
+    "intro:render": "node scripts/intro-render/prepare.mjs"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"

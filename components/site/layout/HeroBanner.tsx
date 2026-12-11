@@ -1,20 +1,24 @@
-/// Faixa de apresentação abaixo do cabeçalho: foto de fundo (via CSS,
-/// em .hero-banner), slogan, categorias e o aviso de envio nacional.
-import { ThreadUnderline } from "../chenille/ThreadUnderline";
+import Link from "next/link";
+import Image from "next/image";
+import { ArrowDownRight, Truck } from "lucide-react";
 
-export function HeroBanner() {
+export function HeroBanner({ whatsappUrl }: { whatsappUrl: string }) {
   return (
-    <div className="hero-banner">
-      <div className="hero-banner-glow" />
-      <div className="hero-banner-inner">
-        <p className="brand-tagline">Flores eternas <ThreadUnderline>feitas à mão</ThreadUnderline></p>
-        <p className="brand-sub">Buquês · Chaveiros · Presentes Personalizados</p>
-        <p className="brand-delivery">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/imagens/express-delivery.png" alt="" className="delivery-icon" />
-          Enviamos para todo o Brasil
-        </p>
+    <section className="editorial-hero" aria-labelledby="hero-title">
+      <div className="editorial-hero-copy">
+        <span className="editorial-kicker">Ateliê artesanal · Dourados, MS</span>
+        <h1 id="hero-title">Carinho em forma de <em>flor.</em></h1>
+        <p>Flores eternas, buquês e pequenos presentes feitos à mão para transformar momentos em lembranças.</p>
+        <div className="editorial-actions">
+          <Link href="/#catalogo" className="editorial-button">Explorar catálogo <ArrowDownRight size={19} /></Link>
+          <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="editorial-secondary">Conversar com o ateliê</a>
+        </div>
+        <div className="editorial-delivery"><Truck size={19} aria-hidden="true" /> Enviamos para todo o Brasil</div>
       </div>
-    </div>
+      <figure className="editorial-hero-photo">
+        <Image src="/imagens/hero.webp" alt="Flores artesanais do Refúgio das Flores" fill priority sizes="(max-width: 760px) 100vw, 48vw" />
+        <figcaption>Refúgio das Flores <span>feito à mão, para durar</span></figcaption>
+      </figure>
+    </section>
   );
 }

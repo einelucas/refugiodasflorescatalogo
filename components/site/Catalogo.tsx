@@ -79,7 +79,8 @@ export function Catalogo({
   }, [busca, categorias, filtro]);
 
   return (
-    <main className="catalog-section">
+    <main id="catalogo" className="catalog-section">
+      <div className="editorial-catalog-heading"><span className="editorial-kicker">Coleção artesanal</span><h2>Encontre seu próximo <em>presente.</em></h2><p>Escolha uma peça especial, confira os detalhes e faça seu pedido.</p></div>
       <div className="search-filter-bar">
         <CatalogSearchBar value={busca} onChange={setBusca} />
         <CategoryFilter

@@ -10,7 +10,8 @@ type SiteFooterProps = {
 /// páginas institucionais e direitos autorais.
 export function SiteFooter({ whatsappUrl, paginas }: SiteFooterProps) {
   return (
-    <footer className="site-footer">
+    <footer id="atendimento" className="site-footer">
+      <div className="editorial-footer-intro"><span className="editorial-kicker">Feito com carinho</span><h2>Um presente que <em>fica.</em></h2><p>Precisa de ajuda para escolher? Converse com nosso ateliê.</p><a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="editorial-button">Falar com o ateliê</a></div>
       <div className="footer-inner">
         <div className="footer-grid">
           <div className="footer-col footer-col-brand">

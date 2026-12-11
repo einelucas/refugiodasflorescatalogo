@@ -3,6 +3,7 @@ import { SiteHeader } from "@/components/site/SiteHeader";
 import { BotaoVoltarTopo } from "@/components/site/BotaoVoltarTopo";
 import { CarrinhoProvider } from "@/components/site/CarrinhoContext";
 import { HeroBanner } from "@/components/site/layout/HeroBanner";
+import { WhatsAppIcon } from "@/components/site/WhatsAppIcon";
 import { SiteFooter } from "@/components/site/layout/SiteFooter";
 import { buscarWhatsappLoja } from "@/lib/loja";
 import { montarLinkWhatsApp } from "@/lib/whatsapp";
@@ -25,7 +26,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
     <CarrinhoProvider>
       <div className="public-site">
         <SiteHeader />
-        <HeroBanner />
+        <HeroBanner whatsappUrl={montarLinkWhatsApp(whatsapp, WHATSAPP_MESSAGE)} />
 
         {children}
 
@@ -34,6 +35,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
           paginas={paginas}
         />
         <BotaoVoltarTopo />
+        <a className="editorial-contact" href={montarLinkWhatsApp(whatsapp, WHATSAPP_MESSAGE)} target="_blank" rel="noopener noreferrer" aria-label="Falar pelo WhatsApp"><WhatsAppIcon /></a>
       </div>
     </CarrinhoProvider>
   );
