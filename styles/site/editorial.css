@@ -1,20 +1,12 @@
 /* Public storefront only — the administrative interface retains its theme. */
 .public-site {
-  --paper: #faf6f1;
-  --purple-deep: #572a60;
-  --purple-mid: #795078;
-  --purple-soft: #ac7195;
-  --text-dark: #332830;
-  --text-body: #574952;
-  --text-muted: #796775;
-  --rose-pale: #f6eee9;
   --radius-card: 12px;
   --shadow-card: none;
   --shadow-hover: 0 9px 25px #44203c12;
   background: var(--paper);
   font-family: var(--font-sans), sans-serif;
 }
-.public-site .site-header-bar { background: var(--paper); border-bottom: 1px solid #d9c9ce; box-shadow: none; }
+.public-site .site-header-bar { background: var(--paper); border-bottom: 1px solid var(--border-soft); box-shadow: none; }
 .public-site .site-header-bar-inner { max-width: 1400px; margin: auto; }
 .public-site .site-header-wordmark { font-family: var(--font-logo); color: var(--purple-deep); font-weight: 700; font-size: 1.35rem; }
 .public-site .editorial-nav { display: flex; gap: clamp(16px, 3vw, 42px); align-items: center; font-size: .85rem; color: var(--text-body); }
@@ -22,7 +14,7 @@
 .public-site .editorial-hero { max-width: 1400px; margin: auto; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 100px); align-items: center; padding: clamp(36px, 7vw, 100px) clamp(22px, 5vw, 72px); }
 .public-site .editorial-hero-copy { min-width: 0; }
 .public-site .editorial-kicker { display: inline-flex; align-items: center; gap: 10px; font-size: .72rem; font-weight: 600; text-transform: uppercase; letter-spacing: .16em; color: var(--purple-mid); }
-.public-site .editorial-kicker::before { content: ""; width: 24px; height: 2px; background: #ae7496; }
+.public-site .editorial-kicker::before { content: ""; width: 24px; height: 2px; background: var(--accent-warm); }
 .public-site .editorial-hero h1, .public-site .editorial-catalog-heading h2 { font-family: var(--font-display); font-weight: 400; letter-spacing: -.045em; line-height: 1.04; margin: 20px 0; }
 .public-site .editorial-hero h1 { font-size: clamp(3rem, 6.2vw, 6.8rem); }
 .public-site .editorial-hero em, .public-site .editorial-catalog-heading em { color: var(--purple-mid); font-weight: 400; }
@@ -38,18 +30,18 @@
 .public-site .catalog-section { background: #f3ebe7; scroll-margin-top: 80px; padding: 56px clamp(12px, 4vw, 56px) 80px; }
 .public-site .editorial-catalog-heading { max-width: 1360px; margin: 0 auto 32px; padding-inline: 12px; }
 .public-site .editorial-catalog-heading h2 { font-size: clamp(2.5rem, 5vw, 4.8rem); }
-.public-site .search-filter-bar { max-width: 1360px; margin: auto; background: #f3ebe7f5; border-radius: 0; box-shadow: none; border-bottom: 1px solid #d9c9ce; }
-.public-site .search-input { background: #faf6f1; border: 1px solid #cbbbc4; }
+.public-site .search-filter-bar { max-width: 1360px; margin: auto; background: var(--paper); border-radius: 0; box-shadow: none; border-bottom: 1px solid var(--border-soft); }
+.public-site .search-input { background: var(--paper); border: 1px solid #cbbbc4; }
 .public-site .pill { background: transparent; border: 1px solid #cbbbc4; }
 .public-site .pill.active { background: var(--purple-deep); box-shadow: none; }
 .public-site .category-header h2 { font-family: var(--font-display); font-weight: 400; }
 .public-site .product-card { background: var(--paper); border: 1px solid #e1d4d7; border-radius: 12px; box-shadow: none; }
 .public-site .card-name { font-family: var(--font-display); font-weight: 500; font-size: clamp(1.15rem, 2vw, 1.55rem); }
 .public-site .card-body { padding: 16px; }
-.public-site .site-footer { background: #492d4b; color: #faf6f1; }
-.public-site .editorial-contact { position: fixed; bottom: 22px; left: 22px; z-index: 110; display: grid; place-items: center; background: #315c49; color: white; width: 52px; height: 52px; border-radius: 50%; box-shadow: 0 6px 18px #26382c33; }
+.public-site .site-footer { background: var(--purple-deep); color: var(--paper); }
+.public-site .editorial-contact { position: fixed; bottom: 22px; left: 22px; z-index: 110; display: grid; place-items: center; background: var(--botanical); color: white; width: 52px; height: 52px; border-radius: 50%; box-shadow: 0 6px 18px #26382c33; }
 .public-site .editorial-contact svg { width: 25px; height: 25px; fill: currentColor; }
-.public-site :focus-visible { outline: 2px solid #a36c92; outline-offset: 4px; }
+.public-site :focus-visible { outline: 2px solid var(--purple-mid); outline-offset: 4px; }
 @media (max-width: 760px) {
   .public-site .editorial-nav { display: none; }
   .public-site .editorial-hero { grid-template-columns: 1fr; gap: 28px; padding: 38px 22px; }
@@ -64,7 +56,7 @@
 .public-site .search-wrap { display: block; width: 100%; max-width: none; min-width: 0; margin: 0; }
 .public-site .filter-pills { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 3px 0; overflow: visible; mask-image: none; -webkit-mask-image: none; }
 .public-site .pill { justify-content: center; min-height: 40px; border-radius: 999px; padding: 8px 15px; font-size: .78rem; letter-spacing: 0; border: 1px solid transparent; background: transparent; color: var(--text-body); }
-.public-site .pill.active { background: #eadce6; color: var(--purple-deep); border-color: #d9c3d4; font-weight: 600; }
+.public-site .pill.active { background: var(--surface-rose); color: var(--purple-deep); border-color: #d9c3d4; font-weight: 600; }
 .public-site .pill:not(.active):hover { background: #f0e5ec; color: var(--purple-deep); border-color: transparent; }
 @media (max-width: 760px) {
   .public-site .filter-pills { flex-wrap: nowrap; overflow-x: auto; padding: 5px 4px; margin-inline: -4px; gap: 2px; }
@@ -91,7 +83,7 @@
 .public-site .editorial-more button { border: 1px solid #b8a3b4; padding: 14px 30px; border-radius: 5px; color: var(--purple-deep); }
 .public-site .editorial-more span { padding-left: 12px; }
 .public-site .editorial-story, .public-site .editorial-faq { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px,6vw,90px); align-items: center; padding: clamp(40px,7vw,100px) clamp(22px,7vw,100px); }
-.public-site .editorial-story { background: #eadfe4; }
+.public-site .editorial-story { background: var(--surface-rose); }
 .public-site .editorial-story-image { min-height: 350px; position: relative; overflow: hidden; border-radius: 80px 6px 80px 6px; aspect-ratio: 5/4; }
 .public-site .editorial-story-image img { object-fit: cover; }
 .public-site .editorial-story h2, .public-site .editorial-delivery-section h2, .public-site .editorial-faq h2 { font-family: var(--font-display); font-weight: 400; font-size: clamp(2.5rem,5vw,4.8rem); line-height: 1.05; letter-spacing: -.035em; margin-block: 18px; }
@@ -206,7 +198,7 @@
 }
 @media (hover: hover) {
   .public-site .instagram-post:hover img { transform: scale(1.045); }
-  .public-site .instagram-profile:hover { background: #fffaf7; }
+.public-site .instagram-profile:hover { background: var(--rose-pale); }
 }
 
 /* A textured chenille route illustrating nationwide delivery. */
@@ -267,10 +259,10 @@
 }
 
 /* Shared, restrained motion across the storefront. */
-.public-site .catalog-section { background: linear-gradient(180deg, var(--paper) 0%, var(--paper) 88%, #f9f4ef 100%); }
-.public-site .instagram-highlights { background-color: #f9f4ef; }
-.public-site .editorial-delivery-section { background: linear-gradient(180deg, #f9f4ef 0%, #f7f1ec 12%, #f7f1ec 88%, #fbf7f3 100%); }
-.public-site section.editorial-faq { background: linear-gradient(180deg, #fbf7f3 0%, #fbf7f3 75%, #f3e9ed 100%); }
+.public-site .catalog-section { background: linear-gradient(180deg, var(--paper) 0%, var(--paper) 88%, var(--paper-blush) 100%); }
+.public-site .instagram-highlights { background-color: var(--paper-blush); }
+.public-site .editorial-delivery-section { background: linear-gradient(180deg, var(--paper-blush) 0%, var(--surface-soft) 16%, var(--surface-soft) 82%, var(--paper) 100%); }
+.public-site section.editorial-faq { background: linear-gradient(180deg, var(--paper) 0%, var(--paper) 72%, var(--surface-rose) 100%); }
 .public-site .editorial-button,
 .public-site .editorial-secondary,
 .public-site .pill,
@@ -393,7 +385,7 @@
 
 html:has(.public-site) { scroll-behavior: smooth; }
 .public-site .editorial-faq { position: relative; padding-bottom: clamp(145px, 17vw, 200px); }
-.public-site .editorial-faq::after { content: ""; position: absolute; inset: auto 0 0; height: 90px; background: linear-gradient(180deg, transparent, #492d4b); pointer-events: none; }
+.public-site .editorial-faq::after { content: ""; position: absolute; inset: auto 0 0; height: 90px; background: linear-gradient(180deg, transparent, var(--purple-deep)); pointer-events: none; }
 @media (prefers-reduced-motion: reduce) {
   html:has(.public-site) { scroll-behavior: auto; }
   .public-site .editorial-faq-answer { transition: none; }
@@ -441,7 +433,7 @@ html:has(.public-site) { scroll-behavior: smooth; }
 .public-site .delivery-roadmap .editorial-steps { position: relative; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(16px, 3vw, 42px); margin: 0; padding: 0; list-style: none; }
 .public-site .editorial-steps::before { content: ""; position: absolute; top: 26px; left: 26px; right: 26px; height: 3px; background: repeating-linear-gradient(90deg, #98728f 0 9px, #bc9ab1 9px 13px, #98728f 13px 20px); border-radius: 99px; opacity: .72; }
 .public-site .editorial-steps li { position: relative; min-width: 0; padding: 0; border: 0; }
-.public-site .editorial-step-marker { position: relative; z-index: 1; display: grid; place-items: center; width: 55px; height: 55px; border: 2px solid #a17899; border-radius: 50%; background: #f7f1ec; color: var(--purple-deep); box-shadow: 0 0 0 7px #f7f1ec; }
+.public-site .editorial-step-marker { position: relative; z-index: 1; display: grid; place-items: center; width: 55px; height: 55px; border: 2px solid var(--purple-mid); border-radius: 50%; background: var(--surface-soft); color: var(--purple-deep); box-shadow: 0 0 0 7px var(--surface-soft); }
 .public-site .editorial-steps li:last-child .editorial-step-marker { background: var(--purple-deep); border-color: var(--purple-deep); color: #fffaf7; }
 .public-site .editorial-steps svg { color: inherit; }
 .public-site .editorial-step-copy { padding-top: 22px; }
