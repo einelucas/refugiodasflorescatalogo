@@ -19,7 +19,7 @@ function setup() {
     const segment = bezier(...curve, 48);
     return index ? segment.slice(1) : segment;
   }), 1.25);
-  const thread = prepareThread({ points, ...storefrontThreadStyle, seed: 18 });
+  const thread = prepareThread({ points, ...storefrontThreadStyle, thickness: storefrontThreadStyle.thickness * 0.72, seed: 18 });
 
   return {
     draw({ ctx, width, height }: CanvasFrame) {
